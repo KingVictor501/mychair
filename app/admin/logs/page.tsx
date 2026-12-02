@@ -12,7 +12,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import AdminLocked from "@/components/AdminLocked";
-import { listShopSummaries, searchLogs } from "@/lib/admin/data";
+import { listShopSummaries, LOG_VIEW_LIMIT, searchLogs } from "@/lib/admin/data";
 import { LOG_LEVELS, LOG_RANGES, parseLogFilters } from "@/lib/admin/rules";
 import { canUseAdmin } from "@/lib/auth/admin-access";
 import { getCurrentUser, getSessionClaims } from "@/lib/auth/current-user";
@@ -99,7 +99,7 @@ export default async function LogsPage({ searchParams }: { searchParams: Promise
       </form>
 
       <p className="text-sm">
-        {rows.length === 200 ? "Newest 200 lines" : `${rows.length} ${rows.length === 1 ? "line" : "lines"}`} · newest first. Logs are kept 14 days.
+        {rows.length === LOG_VIEW_LIMIT ? `Newest ${LOG_VIEW_LIMIT} lines` : `${rows.length} ${rows.length === 1 ? "line" : "lines"}`} · newest first. Logs are kept 14 days.
       </p>
 
       {rows.length === 0 ? (

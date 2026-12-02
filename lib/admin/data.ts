@@ -78,8 +78,11 @@ export async function listShopSummaries(now: Date = new Date()): Promise<ShopSum
 
 export type LogRow = { id: string; ts: string; level: string; event: string; route: string | null; shopId: string | null; userId: string | null; requestId: string | null; details: unknown };
 
+// The most log lines the viewer shows at once (the newest ones).
+export const LOG_VIEW_LIMIT = 500;
+
 // Log lines matching the filters, newest first, at most "limit".
-export async function searchLogs(filters: LogFilters, now: Date = new Date(), limit = 200): Promise<LogRow[]> {
+export async function searchLogs(filters: LogFilters, now: Date = new Date(), limit = LOG_VIEW_LIMIT): Promise<LogRow[]> {
   const where: SQL[] = [gte(logEntries.ts, new Date(now.getTime() - filters.rangeHours * 3600 * 1000))];
   if (filters.level) where.push(eq(logEntries.level, filters.level));
   // "%" means "anything" in a LIKE search; the user's text is passed as a value, never as SQL.
